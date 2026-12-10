@@ -1,0 +1,15 @@
+# SQLite inside a named volume. Seed it once with:
+#   docker compose run --rm api python -m libraryhub.seed --reset
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      LIBRARYHUB_SECRET: ${LIBRARYHUB_SECRET:?set LIBRARYHUB_SECRET in .env (see .env.example)}
+      DATABASE_URL: sqlite:////data/libraryhub.db
+    volumes:
+      - libraryhub-data:/data
+
+volumes:
+  libraryhub-data:

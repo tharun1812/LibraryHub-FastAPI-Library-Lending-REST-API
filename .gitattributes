@@ -1,0 +1,2 @@
+# Keep LF endings in the repository so the Dockerfile and YAML behave the same on every OS.
+* text=auto eol=lf

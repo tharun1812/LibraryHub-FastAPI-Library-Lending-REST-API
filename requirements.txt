@@ -1,0 +1,8 @@
+# Runtime dependencies pinned to the versions the project was tested with.
+# The Docker image installs these; pyproject.toml holds the looser ranges.
+fastapi==0.167.0
+sqlalchemy==2.1.10
+pydantic==2.14.4
+pyjwt==2.15.1
+python-multipart==0.0.34
+uvicorn==0.56.0

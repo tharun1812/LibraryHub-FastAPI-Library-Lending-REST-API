@@ -1,0 +1,93 @@
+{
+  "simulated_days": 45,
+  "books": 35,
+  "users": 12,
+  "members": 9,
+  "actions": {
+    "add_copy": 4,
+    "borrow": 66,
+    "hold": 19,
+    "pay_fine": 1,
+    "pickup": 8,
+    "renew": 15,
+    "repaired": 3,
+    "return": 57,
+    "to_maintenance": 3
+  },
+  "refusals": {
+    "you have an overdue loan": 28,
+    "no copy of this book is available": 23,
+    "you already have a copy of this book on loan": 18,
+    "a copy is available now": 12,
+    "you already have an active hold on this book": 2,
+    "other members are waiting for this book": 1
+  },
+  "loans_total": 74,
+  "loans_returned": 57,
+  "loans_returned_late": 3,
+  "late_return_share": 0.053,
+  "fines_issued": 3,
+  "fines_total_cents": 575,
+  "fines_capped": 0,
+  "holds_by_status": {
+    "expired": 6,
+    "fulfilled": 9,
+    "ready": 1,
+    "waiting": 3
+  },
+  "summary_at_end": {
+    "books": 35,
+    "copies": {
+      "available": 52,
+      "on_loan": 17,
+      "held": 1,
+      "maintenance": 0,
+      "lost": 0
+    },
+    "users": {
+      "member": 9,
+      "librarian": 2,
+      "admin": 1
+    },
+    "loans_total": 74,
+    "loans_active": 17,
+    "loans_overdue": 4,
+    "holds_waiting": 3,
+    "holds_ready": 1,
+    "fines_unpaid_cents": 550,
+    "fines_paid_cents": 25,
+    "fines_waived_cents": 0
+  },
+  "popular_last_30_days": [
+    {
+      "book_id": 33,
+      "title": "Sapiens",
+      "author": "Yuval Noah Harari",
+      "loans": 3
+    },
+    {
+      "book_id": 28,
+      "title": "Structure and Interpretation of Computer Programs",
+      "author": "Harold Abelson and Gerald Jay Sussman",
+      "loans": 3
+    },
+    {
+      "book_id": 20,
+      "title": "The Road",
+      "author": "Cormac McCarthy",
+      "loans": 3
+    },
+    {
+      "book_id": 21,
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "loans": 2
+    },
+    {
+      "book_id": 23,
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "loans": 2
+    }
+  ]
+}

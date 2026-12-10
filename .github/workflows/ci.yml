@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev]"
+      - run: python -m pyflakes src tests
+      - run: python -m pytest -q
+
+  postgres:
+    # The same suite against PostgreSQL, to back the claim that DATABASE_URL can point there.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: libraryhub
+          POSTGRES_PASSWORD: libraryhub
+          POSTGRES_DB: libraryhub_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U libraryhub" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql+psycopg://libraryhub:libraryhub@localhost:5432/libraryhub_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,postgres]"
+      - run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t libraryhub .
+      - run: docker run -d --name lh -p 8000:8000 -e LIBRARYHUB_SECRET=ci-secret-ci-secret-ci-secret-1234 libraryhub
+      - name: Wait for the container to report healthy
+        run: |
+          for i in $(seq 1 45); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' lh)
+            echo "health: $status"
+            [ "$status" = "healthy" ] && break
+            sleep 2
+          done
+          [ "$status" = "healthy" ]
+      - run: curl -fsS http://localhost:8000/health
+      - run: docker exec lh python -m libraryhub.seed --reset
+      - run: docker logs lh
+        if: always()
